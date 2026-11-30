@@ -215,7 +215,7 @@ RUN cd /opt && \
 ENV PATH=${PATH}:/opt/BRAKER/scripts
 
 # include ETP (co-assembly fork, pinned to a commit)
-ARG GENEMARK_ETP_COMMIT=8fcfe6f
+ARG GENEMARK_ETP_COMMIT=f6b143a
 RUN cd /opt && \
     git  clone https://github.com/Gaius-Augustus/GeneMark-ETP-co-assembly.git && \
     mv GeneMark-ETP-co-assembly GeneMark-ETP && \
