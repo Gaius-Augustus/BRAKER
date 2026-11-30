@@ -64,8 +64,9 @@ RUN apt-get install -y samtools libhts-dev
 RUN apt-get install -y libboost-all-dev
 
 # compile augustus from source because of segmentation fault
+ARG AUGUSTUS_VERSION=v3.6.0
 RUN cd /opt && \
-    git clone https://github.com/Gaius-Augustus/Augustus.git && \
+    git clone --branch ${AUGUSTUS_VERSION} --depth 1 https://github.com/Gaius-Augustus/Augustus.git && \
     cd Augustus && \
     make && \
     cd scripts && \
