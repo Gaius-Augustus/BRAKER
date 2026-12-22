@@ -225,6 +225,20 @@ RUN cd /opt && \
     mv GeneMark-ETP ETP && \
     chmod a+x /opt/ETP/bin/*py /opt/ETP/bin/*pl /opt/ETP/tools/*
 
+# StringTie 3.0.3 in place of the 2.2.1 bundled with GeneMark-ETP: 2.2.1 can
+# segfault in --mix mode (short-read plus long-read BAM), and gmetp.pl does not
+# check the exit status (https://github.com/Gaius-Augustus/BRAKER4/issues/131)
+ARG STRINGTIE_VERSION=3.0.3
+ARG STRINGTIE_SHA256=dcd8b0c0069d0707db2decc9ecb7e7455b4e3b3f6c08ef13744860a9fb03acef
+RUN cd /tmp && \
+    d=stringtie-${STRINGTIE_VERSION}.Linux_x86_64 && \
+    wget -q https://github.com/gpertea/stringtie/releases/download/v${STRINGTIE_VERSION}/$d.tar.gz && \
+    echo "${STRINGTIE_SHA256}  $d.tar.gz" | sha256sum -c - && \
+    tar -xzf $d.tar.gz && \
+    install -m 755 $d/stringtie /opt/ETP/tools/stringtie && \
+    /opt/ETP/tools/stringtie --version && \
+    rm -r /tmp/$d /tmp/$d.tar.gz
+
 # gm-binaries-rust: unofficial Rust re-implementations of gmhmme3, gmhmmp and
 # probuild (https://github.com/binaria-portata/gm-binaries-rust), CC BY-NC-SA
 # 4.0, non-commercial use only, like GeneMark-ETP itself. They replace the
